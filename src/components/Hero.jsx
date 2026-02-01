@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useLanguage } from "../context/LanguageContext";
 
 gsap.registerPlugin(useGSAP);
 
@@ -9,6 +10,7 @@ const Hero = () => {
   const glitchRef = useRef(null);
   const textRef = useRef(null);
   const cursorRef = useRef(null);
+  const { t, language } = useLanguage();
 
   useGSAP(
     () => {
@@ -28,7 +30,7 @@ const Hero = () => {
       }
 
       // Typewriter Effect
-      const text = "Building The Future With Code";
+      const text = t("hero.subtitle");
       const chars = text.split("");
       const textContainer = textRef.current;
 
@@ -38,9 +40,26 @@ const Hero = () => {
           const span = document.createElement("span");
           span.textContent = char;
           span.style.opacity = 0;
-          if (text.substring(index).startsWith("Future")) {
+          // Simple highlighting logic adapted for translated text availability
+          // We'll simplisticly highlight the last word or specific keywords if we knew them
+          // For now, let's keep it simple or just highlight "Code" equivalent or remove highlighting logic to avoid breaking
+          // The original logic: if (text.substring(index).startsWith("Future"))
+          // Let's just highlight if it matches the 'Future' or 'Code' equivalent if we can,
+          // but simpler is to just remove the specific complex highlighting condition for now to avoid errors,
+          // or just Apply it to everything for effect? No.
+          // Let's try to preserve highlighting for "Future"/ "المستقبل"
+
+          if (language === "en" && text.substring(index).startsWith("Future")) {
             span.className = "text-primary";
           }
+          // Arabic highlight approximate
+          if (
+            language === "ar" &&
+            text.substring(index).startsWith("المستقبل")
+          ) {
+            span.className = "text-primary";
+          }
+
           textContainer.appendChild(span);
         });
 
@@ -64,7 +83,7 @@ const Hero = () => {
         });
       }
     },
-    { scope: containerRef },
+    { scope: containerRef, dependencies: [language] },
   );
 
   const scrollToProjects = () => {
@@ -93,11 +112,15 @@ const Hero = () => {
             ref={glitchRef}
             className="font-orbitron font-black text-5xl md:text-7xl lg:text-8xl bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(168,85,247,0.5)]"
           >
-            Astro Dev
+            {t("hero.title")}
           </h1>
         </div>
 
-        <h4 className="text-xl md:text-2xl font-mono mb-6 h-8">
+        <h4 className="text-xl md:text-2xl font-mono mb-6 h-8" dir="ltr">
+          {/* Force LTR for typewriter container to keep cursor at end if mixed? 
+              Actually if dir=rtl, logic mirrors. 
+              Let's inherit dir but maybe wrapper needs attention. 
+          */}
           <span ref={textRef}></span>
           <span
             ref={cursorRef}
@@ -106,23 +129,22 @@ const Hero = () => {
         </h4>
 
         <p className="text-text-muted text-lg max-w-2xl mx-auto mb-8">
-          We transform ideas into digital reality through cutting-edge
-          technology.
+          {t("hero.description")}
         </p>
 
         <div className="flex gap-4 justify-center">
           <button onClick={scrollToProjects} className="btn-primary">
-            View Work
+            {t("hero.viewWork")}
           </button>
           <button onClick={scrollToContact} className="btn-secondary">
-            Get in Touch
+            {t("hero.getInTouch")}
           </button>
         </div>
       </div>
 
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-        <span className="w-5 h-5 border-b-2 border-r-2 border-white rotate-45 animate-bounce"></span>
-        <span className="w-5 h-5 border-b-2 border-r-2 border-white rotate-45 animate-bounce delay-75"></span>
+        <span className="w-5 h-5 border-b-2 border-r-2 border-text-main rotate-45 animate-bounce"></span>
+        <span className="w-5 h-5 border-b-2 border-r-2 border-text-main rotate-45 animate-bounce delay-75"></span>
       </div>
     </section>
   );

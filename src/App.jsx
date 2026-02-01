@@ -9,6 +9,8 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Background from "./components/Background";
 import "./index.css";
+import { ThemeProvider } from "./context/ThemeContext";
+import { LanguageProvider } from "./context/LanguageContext";
 
 // FontAwesome is loaded in index.html, so we don't strictly need to import it if it's external,
 // but for a pure React app usually we'd install it.
@@ -19,20 +21,22 @@ import "./index.css";
 
 function App() {
   return (
-    <>
-      <Background />
-      <Navbar />
-      <div className="main-wrapper relative z-10">
-        <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Team />
-        <TechStack />
-        <Contact />
-        <Footer />
-      </div>
-    </>
+    <ThemeProvider>
+      <LanguageProvider>
+        <Background />
+        <Navbar />
+        <div className="main-wrapper relative z-10">
+          <Hero />
+          <About />
+          <Services />
+          <Projects />
+          <Team />
+          <TechStack />
+          <Contact />
+          <Footer />
+        </div>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

@@ -1,22 +1,49 @@
 @import "tailwindcss";
 
+:root {
+  /* Default Dark Mode Colors */
+  --bg-dark: #0f172a;
+  --bg-darker: #020617;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --primary: #38bdf8;
+  --secondary: #a855f7;
+  --accent: #f472b6;
+}
+
+.light-mode {
+  /* Light Mode Colors */
+  --bg-dark: #f1f5f9;
+  --bg-darker: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --glass: rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  /* Keep brand colors same or adjust if needed */
+  --primary: #0ea5e9;
+  --secondary: #9333ea;
+  --accent: #db2777;
+}
+
 @theme {
-  --color-bg-dark: #0f172a;
-  --color-bg-darker: #020617;
-  --color-primary: #38bdf8;
-  --color-secondary: #a855f7;
-  --color-accent: #f472b6;
-  --color-text-main: #f8fafc;
-  --color-text-muted: #94a3b8;
-  --color-glass: rgba(255, 255, 255, 0.05);
-  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-darker: var(--bg-darker);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
   --font-orbitron: "Orbitron", sans-serif;
   --font-outfit: "Outfit", sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-bg-darker text-text-main font-outfit overflow-x-hidden;
+    @apply bg-bg-darker text-text-main font-outfit overflow-x-hidden transition-colors duration-300;
   }
 }
 
