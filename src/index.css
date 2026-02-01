@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #0f172a;
+  --color-bg-darker: #020617;
+  --color-primary: #38bdf8;
+  --color-secondary: #a855f7;
+  --color-accent: #f472b6;
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-darker text-text-main font-outfit overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass backdrop-blur-xl border border-glass-border rounded-2xl p-8 transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply border-primary shadow-[0_0_30px_rgba(56,189,248,0.1)] -translate-y-1;
+  }
+  .btn-primary {
+    @apply px-8 py-3 rounded-md text-base font-bold cursor-pointer transition-all duration-300 font-orbitron border-none text-white bg-linear-to-r from-primary to-secondary;
+  }
+  .btn-primary:hover {
+    @apply scale-105 shadow-[0_0_20px_var(--color-secondary)];
+  }
+  .btn-secondary {
+    @apply px-8 py-3 rounded-md text-base font-bold cursor-pointer transition-all duration-300 font-orbitron bg-transparent border-2 border-text-main text-text-main;
+  }
+  .btn-secondary:hover {
+    @apply bg-text-main text-bg-darker;
+  }
+}
